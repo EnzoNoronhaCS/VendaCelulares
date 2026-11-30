@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Órbita Celulares</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <button class="topo-btn so-celular" id="btnMenu" title="Abrir menu"><i class="fas fa-bars"></i></button>
+  <a class="marca" href="#/home" title="Início">
+    <svg viewBox="0 0 40 40" class="marca-icone" aria-hidden="true">
+      <circle cx="20" cy="20" r="7" fill="#f97316"/>
+      <ellipse cx="20" cy="20" rx="17" ry="7.5" fill="none" stroke="#5eead4" stroke-width="2.5" transform="rotate(-25 20 20)"/>
+    </svg>
+    <span class="marca-nome">Órbita<small>celulares</small></span>
+  </a>
+  <button class="busca-atalho" id="btnBusca" title="Buscar uma tela (Ctrl+K)"><i class="fas fa-search"></i><span>Buscar tela, relatório, cadastro…</span><kbd>Ctrl K</kbd></button>
+  <div class="topo-dir">
+    <label class="empresa"><i class="fas fa-store"></i><select id="selEmpresa" title="Loja"></select></label>
+    <a class="topo-btn" title="Alertas" href="#/alertas"><i class="fas fa-bell"></i><span class="ball" id="ballNotif">0</span></a>
+    <div class="drop-wrap">
+      <button class="topo-btn" title="Ajuda" data-drop="#menuAjuda"><i class="fas fa-life-ring"></i></button>
+      <div class="dropdown" id="menuAjuda">
+        <a href="#/ajuda"><i class="fas fa-book-open"></i> Manual do usuário</a>
+        <a href="#/atualizacoes"><i class="fas fa-bullhorn"></i> Atualizações do sistema</a>
+        <a href="#/crud/solicitacoes"><i class="far fa-comment"></i> Solicitações de melhoria</a>
+        <a href="#/crud/indicacoes"><i class="fas fa-gift"></i> Indique e ganhe</a>
+      </div>
+    </div>
+    <button class="topo-btn" id="themeToggle" title="Tema claro/escuro"><i class="fas fa-moon"></i></button>
+    <div class="drop-wrap perfil" data-drop="#profileMenu">
+      <span class="avatar avatar-ini"></span>
+      <span class="perfil-txt"><b class="nome-usuario"></b><small id="planoInfo"></small></span>
+      <i class="fas fa-chevron-down"></i>
+      <div class="dropdown" id="profileMenu">
+        <a href="#/param/perfil"><i class="fas fa-user"></i> Meu perfil</a>
+        <a href="#/param/empresa"><i class="far fa-building"></i> Dados da empresa</a>
+        <a href="#/crud/faturas"><i class="fas fa-file-invoice"></i> Minhas faturas</a>
+        <a href="javascript:resetarDados()"><i class="fas fa-undo"></i> Restaurar dados iniciais</a>
+        <a href="#/home"><i class="fas fa-sign-out-alt"></i> Sair</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="modulos-barra"><div class="modulos" id="modulos"></div></nav>
+<div class="painel" id="painel"></div>
+
+<div class="gaveta" id="gaveta"><div class="gaveta-fundo" id="gavetaFundo"></div>
+  <aside class="gaveta-menu"><div class="gaveta-topo"><b>Menu</b><button class="topo-btn" onclick="fecharGaveta()"><i class="fas fa-times"></i></button></div><ul id="gavetaMenu"></ul></aside>
+</div>
+
+<main class="conteudo" id="conteudo"></main>
+
+<div class="busca" id="busca"><div class="busca-caixa">
+  <div class="busca-campo"><i class="fas fa-search"></i><input id="buscaInput" placeholder="Para onde você quer ir?" autocomplete="off"><kbd>Esc</kbd></div>
+  <div class="busca-res" id="buscaRes"></div>
+</div></div>
+
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+
+<script src="dados.js"></script>
+<script src="menu.js"></script>
+<script src="cadastros.js"></script>
+<script src="app.js"></script>
+<script src="relatorios.js"></script>
+<script src="paginas.js"></script>
+</body>
+</html>
